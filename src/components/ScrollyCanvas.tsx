@@ -13,24 +13,33 @@ export default function ScrollyCanvas({ scrollYProgress }: { scrollYProgress: Mo
 
   useEffect(() => {
     const loadedImages: HTMLImageElement[] = [];
-    let loadedCount = 0;
 
-    for (let i = 1; i <= TOTAL_FRAMES; i++) {
-      const img = new Image();
-      const fileNumber = i.toString().padStart(3, "0");
-      img.src = `/sequence/ezgif-frame-${fileNumber}.png`;
-      img.onload = () => {
-        loadedCount++;
-        if (loadedCount === TOTAL_FRAMES) {
-          setImages(loadedImages);
-          if (canvasRef.current && loadedImages[0]) {
-            const ctx = canvasRef.current.getContext("2d");
-            if (ctx) drawFrame(ctx, canvasRef.current, loadedImages[0]);
-          }
-        }
-      };
-      loadedImages.push(img);
-    }
+    // Immediately create array of 240 empty slots
+    const initializeImages = async () => {
+      const promises = Array.from({ length: TOTAL_FRAMES }, (_, i) => {
+        return new Promise<void>((resolve) => {
+          const img = new Image();
+          const fileNumber = (i + 1).toString().padStart(3, "0");
+          img.src = `/sequence/ezgif-frame-${fileNumber}.png`;
+          img.onload = () => {
+            loadedImages[i] = img;
+            
+            // Draw the first frame as soon as it loads
+            if (i === 0 && canvasRef.current) {
+              const ctx = canvasRef.current.getContext("2d");
+              if (ctx) drawFrame(ctx, canvasRef.current, img);
+            }
+            resolve();
+          };
+        });
+      });
+
+      // We still map them immediately so scroll events don't break,
+      // but they render immediately as they become available
+      setImages(loadedImages);
+    };
+
+    initializeImages();
   }, []);
 
   useMotionValueEvent(frameIndex, "change", (latest) => {
