@@ -32,17 +32,20 @@ export default function Contact() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="flex flex-col space-y-4"
         >
-          <a href="mailto:neerajprao113838@gmail.com" className="group flex items-center justify-between gap-4 py-4 px-6 rounded-full border border-white/20 hover:border-white text-lg font-medium transition-all hover:bg-white hover:text-black">
-            <span>neerajprao113838@gmail.com</span>
-            <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform" />
+          <a href="mailto:neerajprao113838@gmail.com" className="group flex items-center justify-between gap-4 py-4 px-6 rounded-full border border-white/20 hover:border-white text-lg font-medium transition-all hover:bg-white/10">
+            <span className="bg-gradient-to-r from-[hsl(190,100%,75%)] to-[hsl(280,100%,75%)] bg-clip-text text-transparent group-hover:from-white group-hover:to-white transition-all">neerajprao113838@gmail.com</span>
+            <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform text-[hsl(280,100%,75%)] group-hover:text-white" />
           </a>
           
-          <div className="flex gap-4">
-            <a href="https://www.linkedin.com/in/neeraj-p-rao/" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 px-6 rounded-full border border-white/20 hover:border-white text-sm font-medium transition-all hover:bg-white/10">
-              LinkedIn
+          <div className="flex flex-wrap md:flex-nowrap gap-4">
+            <a href="https://www.linkedin.com/in/neeraj-p-rao/" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 px-6 rounded-full border border-white/20 hover:border-white text-sm font-medium transition-all hover:bg-white/10 group">
+              <span className="bg-gradient-to-r from-[hsl(190,100%,75%)] to-[hsl(280,100%,75%)] bg-clip-text text-transparent group-hover:from-white group-hover:to-white transition-all">LinkedIn</span>
             </a>
-            <a href="https://github.com/neerajprao" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 px-6 rounded-full border border-white/20 hover:border-white text-sm font-medium transition-all hover:bg-white/10">
-              GitHub
+            <a href="https://github.com/neerajprao" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 px-6 rounded-full border border-white/20 hover:border-white text-sm font-medium transition-all hover:bg-white/10 group">
+              <span className="bg-gradient-to-r from-[hsl(190,100%,75%)] to-[hsl(280,100%,75%)] bg-clip-text text-transparent group-hover:from-white group-hover:to-white transition-all">GitHub</span>
+            </a>
+            <a href="https://drive.google.com/file/d/11pF6nskA8Bb5HOZdW-MyXHra7MbQNfoy/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 px-6 rounded-full border border-white/20 hover:border-white text-sm font-medium transition-all hover:bg-white/10 group">
+              <span className="bg-gradient-to-r from-[hsl(190,100%,75%)] to-[hsl(280,100%,75%)] bg-clip-text text-transparent group-hover:from-white group-hover:to-white transition-all">Resume</span>
             </a>
           </div>
         </motion.div>
