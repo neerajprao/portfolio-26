@@ -44,7 +44,7 @@ export default function Contact() {
             <a href="https://github.com/neerajprao" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 px-6 rounded-full border border-white/20 hover:border-white text-sm font-medium transition-all hover:bg-white/10 group">
               <span className="bg-gradient-to-r from-[hsl(190,100%,75%)] to-[hsl(280,100%,75%)] bg-clip-text text-transparent group-hover:from-white group-hover:to-white transition-all">GitHub</span>
             </a>
-            <a href="https://drive.google.com/file/d/11pF6nskA8Bb5HOZdW-MyXHra7MbQNfoy/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 px-6 rounded-full border border-white/20 hover:border-white text-sm font-medium transition-all hover:bg-white/10 group">
+            <a href="https://drive.google.com/file/d/1NBJsTM8Wwx3Skz2Rv5a6HW7s7XHX_Cz1/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 px-6 rounded-full border border-white/20 hover:border-white text-sm font-medium transition-all hover:bg-white/10 group">
               <span className="bg-gradient-to-r from-[hsl(190,100%,75%)] to-[hsl(280,100%,75%)] bg-clip-text text-transparent group-hover:from-white group-hover:to-white transition-all">Resume</span>
             </a>
           </div>
