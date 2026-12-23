@@ -1,5 +1,6 @@
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
+import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
@@ -18,6 +19,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main" className="min-h-screen bg-black text-white selection:bg-white selection:text-black">
         <Hero />
+        <Experience />
         <Projects />
         <About />
         <Skills />
