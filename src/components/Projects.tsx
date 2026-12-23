@@ -25,9 +25,9 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
   );
 }
 
-function ProjectText({ p, columns = false }: { p: Project; columns?: boolean }) {
+function ProjectText({ p }: { p: Project }) {
   return (
-    <div className={columns ? "grid gap-6 lg:grid-cols-3" : "grid gap-5"}>
+    <div className="grid gap-5">
       <div>
         <Label>Problem</Label>
         <p className="text-zinc-300">{p.problem}</p>
@@ -83,13 +83,13 @@ function ProjectText({ p, columns = false }: { p: Project; columns?: boolean }) 
   );
 }
 
-function Title({ p, large = false }: { p: Project; large?: boolean }) {
+function Title({ p }: { p: Project }) {
   return (
     <div className="mb-5">
       <div className="flex flex-wrap items-center gap-3">
         <h3
           id={`${p.id}-title`}
-          className={`${large ? "text-3xl md:text-4xl" : "text-2xl"} font-semibold tracking-tight text-white`}
+          className="text-2xl font-semibold tracking-tight text-white"
         >
           {p.title}
         </h3>
@@ -111,8 +111,6 @@ function Title({ p, large = false }: { p: Project; large?: boolean }) {
 }
 
 export default function Projects() {
-  const [featured, ...rest] = projects;
-
   return (
     <section id="projects" aria-labelledby="projects-heading" className="border-b border-white/10 px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
@@ -123,24 +121,9 @@ export default function Projects() {
           LLM, speech and vision work. Each card shows what I measured and links to the code.
         </p>
 
-        {/* Featured project */}
-        <article
-          id={featured.id}
-          aria-labelledby={`${featured.id}-title`}
-          className="mt-12 rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-8"
-        >
-          <Title p={featured} large />
-          <div className="mb-8 grid gap-6 md:grid-cols-2">
-            {featured.media.map((m) => (
-              <ProjectMedia key={mediaKey(m)} media={m} large />
-            ))}
-          </div>
-          <ProjectText p={featured} columns />
-        </article>
-
-        {/* Other main projects */}
-        <div className="mt-8 grid gap-8">
-          {rest.map((p) => (
+        {/* Main projects: media on the left, text on the right from 1024px. */}
+        <div className="mt-12 grid gap-8">
+          {projects.map((p) => (
             <article
               key={p.id}
               id={p.id}

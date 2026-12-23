@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowDown, FileText, Github } from "lucide-react";
 import { site } from "@/data/site";
 
@@ -20,17 +19,19 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(249,115,22,0.18),transparent_55%)]"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:px-8 md:py-24 lg:py-28 lg:grid-cols-12 lg:gap-12">
-        <div className="fade-up lg:col-span-7">
+      {/* Single column: the text carries the hero on its own, with the glow filling the
+          right side on wide screens. */}
+      <div className="relative mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28 lg:py-32">
+        <div className="fade-up max-w-4xl">
           <h1 id="hero-heading" className="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
             {site.name}
           </h1>
-          <p className="mt-5 max-w-2xl text-2xl leading-snug text-zinc-200 sm:text-3xl">
+          <p className="mt-6 max-w-3xl text-2xl leading-snug text-zinc-200 sm:text-3xl lg:text-4xl lg:leading-tight">
             {site.headline}
           </p>
-          <p className="mt-4 text-base text-zinc-400 sm:text-lg">{site.subline}</p>
+          <p className="mt-5 text-base text-zinc-400 sm:text-lg">{site.subline}</p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap gap-3">
             <a href="#projects" className={buttonPrimary}>
               View projects <ArrowDown className="h-4 w-4" aria-hidden />
             </a>
@@ -44,29 +45,6 @@ export default function Hero() {
             </a>
           </div>
         </div>
-
-        {/* TODO(neeraj): hero portrait. The old scroll frames carried a "Veo" watermark, so
-            they were removed. Send a real photo to use here; until then this slot shows a
-            screenshot of Helping Eyes (Helping_Eyes/demo/medicine_strip.jpg). */}
-        <figure className="fade-up lg:col-span-5 [animation-delay:120ms]">
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-zinc-900">
-            <Image
-              src="/projects/he-medicine-strip.webp"
-              alt="Helping Eyes in a browser: a photo of a Dapagliflozin 10 mg tablet strip on the left; on the right, the question 'What is the strength of these tablets?' and the answer 'The strength of these tablets is 10 milligrams.'"
-              width={1280}
-              height={1000}
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              preload
-              className="h-auto w-full"
-            />
-          </div>
-          <figcaption className="mt-3 text-sm text-zinc-400">
-            Featured: Helping Eyes answering a spoken question about a tablet strip.{" "}
-            <a href="#helping-eyes" className="text-zinc-200 underline underline-offset-4 hover:text-white">
-              See the project
-            </a>
-          </figcaption>
-        </figure>
       </div>
     </section>
   );

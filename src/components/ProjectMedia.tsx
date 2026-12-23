@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Media } from "@/data/projects";
 import ResultsChart from "./ResultsChart";
 
-export default function ProjectMedia({ media, large = false }: { media: Media; large?: boolean }) {
+export default function ProjectMedia({ media }: { media: Media }) {
   if (media.kind === "video") {
     return (
       <figure>
@@ -41,7 +41,7 @@ export default function ProjectMedia({ media, large = false }: { media: Media; l
           alt={media.alt}
           width={media.width}
           height={media.height}
-          sizes={large ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 42vw, 100vw"}
+          sizes="(min-width: 1024px) 42vw, 100vw"
           className="h-auto w-full rounded-lg border border-white/10 bg-zinc-900"
         />
         <figcaption className="mt-2 text-sm text-zinc-400">{media.caption}</figcaption>

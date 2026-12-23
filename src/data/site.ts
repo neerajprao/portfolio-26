@@ -1,14 +1,12 @@
-// TODO(neeraj): the linked resume is outdated. Upload the new file and paste its link
-// here; every Resume button on the site reads this one value.
-const RESUME_URL =
-  "https://drive.google.com/file/d/1NBJsTM8Wwx3Skz2Rv5a6HW7s7XHX_Cz1/view?usp=sharing";
+// Every Resume button on the site (hero and Contact) reads this one value.
+const RESUME_URL = "https://drive.google.com/file/d/1_ApGuJkXQ1s7UAhtvvX2avwWD3JI0kpZ/view";
 
 export const site = {
   name: "Neeraj P Rao",
   url: "https://neerajprao.vercel.app",
   title: "Neeraj P Rao | LLM, Speech & Vision Systems",
   headline:
-    "Final-year CSE (AI/ML) student building LLM, speech and vision systems, and measuring how well they work.",
+    "Final-year CSE (AI/ML) student building ML, LLM, speech and vision systems, and measuring how well they work.",
   subline: "RV University, Bengaluru. Graduating 2027.",
   description:
     "Final-year CSE (AI/ML) student at RV University, Bengaluru, building LLM, speech and vision systems and measuring how well they work. Projects, results and code.",

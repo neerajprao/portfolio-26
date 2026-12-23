@@ -107,11 +107,11 @@ export const projects: Project[] = [
       },
       {
         kind: "image",
-        src: "/projects/he-food-label.webp",
-        alt: "Helping Eyes with a chilli powder packet: asked 'When does it expire?', it answers that the expiry date is 08 June 2024, printed away from its label, and that it has expired.",
+        src: "/projects/he-medicine-strip.webp",
+        alt: "Helping Eyes in a browser: a photo of a Dapagliflozin 10 mg tablet strip on the left; on the right, the question 'What is the strength of these tablets?' and the answer 'The strength of these tablets is 10 milligrams.'",
         width: 1280,
         height: 1000,
-        caption: "“When does it expire?” The date check in code finds a date printed away from its label.",
+        caption: "Answering a spoken question about a tablet strip: “What is the strength of these tablets?”",
       },
     ],
   },
@@ -307,5 +307,28 @@ export const earlierProjects: { title: string; summary: string; repo: string }[]
     summary:
       "ESP32 with load-cell, temperature and humidity sensors feeding a Flask dashboard that texts an alert when stock runs low or storage gets too hot or humid.",
     repo: "https://github.com/neerajprao/Smart-inventory-management-with-dynamic-pricing",
+  },
+  {
+    title: "Medicine Pack QR Detection",
+    summary:
+      "YOLOv8 model that finds every QR code on a medicine pack, with training, evaluation and JSON output of the detections.",
+    repo: "https://github.com/neerajprao/1P-QR-code-detection",
+  },
+  {
+    title: "Text Summarizer",
+    summary: "Flask web app that takes a paragraph and returns a short summary.",
+    // The repo name is spelled "Summerizer".
+    repo: "https://github.com/neerajprao/Text-Summerizer",
+  },
+  {
+    title: "Sentiment Analyzer",
+    summary:
+      "Flask web app that uses a pre-trained BERT model to label text positive, negative or neutral, with a confidence score.",
+    repo: "https://github.com/neerajprao/Sentiment-Analyzer",
+  },
+  {
+    title: "Gym Logger",
+    summary: "iOS app for logging gym workouts, written in Swift.",
+    repo: "https://github.com/neerajprao/Gym-logger",
   },
 ];
