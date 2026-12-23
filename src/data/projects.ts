@@ -1,5 +1,5 @@
-// Every claim below was checked against the project's code (not its README).
-// Source files are noted next to each claim so they can be re-checked.
+// Every claim below was checked against each project's code and saved results (not its
+// README). Source files are noted next to each claim so they can be re-checked.
 
 export type VideoMedia = {
   kind: "video";
@@ -26,156 +26,279 @@ export type DiagramMedia = {
   caption: string;
 };
 
-export type Media = VideoMedia | ImageMedia | DiagramMedia;
+export type ChartRow = {
+  label: string;
+  series: "base" | "lora" | "qlora";
+  value: number; // percent
+  lo: number; // 95% CI, percent
+  hi: number;
+  display: string; // as rounded in the repo's final_summary.json
+};
+
+export type ChartMedia = {
+  kind: "chart";
+  title: string;
+  panels: { title: string; n: number; rows: ChartRow[] }[];
+  caption: string;
+};
+
+export type Media = VideoMedia | ImageMedia | DiagramMedia | ChartMedia;
 
 export type Project = {
   id: string;
   title: string;
   badge?: string;
+  team?: string;
+  // A short disclaimer shown under the title.
+  notice?: string;
   problem: string;
   built: string;
-  // Omitted when the repo has no verifiable result yet (see TODOs).
-  result?: { headline: string; note?: string };
+  resultsLabel?: string;
+  results: { headline: string; note?: string }[];
   stack: string[];
   repo: string;
+  links?: { label: string; href: string; note?: string }[];
   media: Media[];
 };
 
 export const projects: Project[] = [
   {
-    id: "fire-suppression",
-    title: "Fire Suppression System",
-    badge: "Hardware",
+    id: "helping-eyes",
+    title: "Helping Eyes",
+    // Team of 3: presentation/Final/HelpingEyes_Presentation.pdf and the project report
+    // list Neeraj P Rao, Parveen and Misha.
+    team: "Co-developed in a team of 3",
+    // README "Problem Statement": cost, dedicated hardware, reading the whole label aloud.
     problem:
-      "Spot a fire in a webcam feed and aim a water nozzle at it without anyone steering.",
-    // code/fire_tracking.py: torch.hub custom YOLOv5 weights, 640x480 frames,
-    // offset from centre -> pan/tilt angles -> "X,Y,pump" over serial at 9600 baud.
-    // code/fireuno.ino: two servos on pins 9/10, pump relay on pin 7.
+      "Reading aids for blind and low-vision people are expensive, need special hardware, and read a whole label aloud when the user wants one detail.",
+    // helping_eyes/server.py: FastAPI app with a /ws/live WebSocket for camera frames.
+    // vision.py: OpenCV live guidance, photo clean-up and Apple Vision OCR
+    // (VNRecognizeTextRequest). assistant.py: Gemini (default) or qwen2.5:3b-instruct
+    // through Ollama, answering only from the captured text. Book mode in vision.py.
     built:
-      "A Python loop runs custom YOLOv5s weights on 640×480 webcam frames, measures how far the fire is from the image centre, and sends pan and tilt angles to an Arduino over serial. The Arduino moves two servos and switches the pump relay.",
-    // PUMP_ACTIVATION_THRESHOLD_PIXELS = 50 in fire_tracking.py.
-    // Both demo videos in media/ test it with fire images on a phone screen.
-    result: {
-      headline:
-        "The pump switches on only when the fire is within 50 px of the frame centre.",
-      note: "Shown in both demo videos, tested with fire images on a phone screen.",
-    },
-    stack: ["YOLOv5", "PyTorch", "OpenCV", "PySerial", "Arduino (C++)", "Servos + relay"],
-    repo: "https://github.com/neerajprao/Fire-Suppression-System",
-    media: [
+      "A voice-first web app for reading labels, documents and books. It talks the user into framing the text (“Move closer”, “Glare on the right”), captures it, and answers spoken questions from the captured text only. Apple Vision reads the text on a Mac; Gemini or a local Qwen 2.5 3B answers. Book mode detects page turns and reads both pages in order.",
+    results: [
       {
-        kind: "video",
-        src: "/projects/fire-hardware.mp4",
-        poster: "/projects/fire-hardware-poster.webp",
-        width: 720,
-        height: 476,
-        caption: "Hardware demo: the pan-tilt mount follows the target and the pump fires.",
+        // eval/results/photo_eval_summary.json: app_capture key_line_accuracy 0.9051,
+        // tesseract 0.5923, 164 photos.
+        headline: "90.5% of key text lines read correctly on 164 real photos (Tesseract: 59.2%).",
+        // The same file says the reference is "Claude's reading of each photo";
+        // markdown/eval/eval_results.md calls it "not a typed ground truth".
+        note: "Scored against an AI model's reading of each photo, not a hand-checked transcript.",
       },
       {
-        kind: "video",
-        src: "/projects/fire-detection.mp4",
-        poster: "/projects/fire-detection-poster.webp",
-        width: 720,
-        height: 502,
-        caption: "Camera view: YOLOv5 box, offset from centre, servo angles and pump state.",
+        // eval/results/expiry.json: app_qwen3b 22/22; llm_only_qwen3b 5/22 (the app's
+        // prompt kept). With a neutral prompt Qwen alone scored 1/22 (llm_fair_qwen3b).
+        headline:
+          "Expiry checks: 22/22 after moving the date logic into code, vs 5/22 for Qwen 2.5 3B alone.",
+        note: "22 label texts written in the date formats found on real packs.",
       },
     ],
-  },
-  {
-    id: "autonomous-drone",
-    title: "Autonomous Drone",
-    badge: "Simulation only",
-    problem:
-      "Map an area and pick out targets without GPS, using only the drone's own camera data.",
-    // src/atrd_description: URDF with RGB, depth and IMU sensors; slam.launch.py runs
-    // rtabmap_odom/rgbd_odometry + rtabmap_slam/rtabmap (RGB-D, no IMU input).
-    // src/atrd_vision: yolo_detector.py (3 classes, conf 0.6), fusion_node.py (point
-    // cloud -> RViz markers), waypoint_navigator.py (sets the model pose in Gazebo).
-    built:
-      "A ROS 2 Humble workspace in Gazebo: a quadrotor model with RGB, depth and IMU sensors, RTAB-Map RGB-D SLAM, a YOLOv8 node for three classes (soldier, gun, jeep), and a fusion node that places detections as 3D markers using the depth point cloud. A scripted waypoint patrol moves the drone through the world. It runs in simulation only and has not flown on hardware.",
-    // TODO(neeraj): no verifiable result in the repo yet (no map output, metrics or
-    // recording; the committed TF trees show no map/odom frames). Add one, e.g. a
-    // screenshot of the RTAB-Map cloud or detection precision on a test world.
-    // TODO(neeraj): no demo video exists yet. Record the Gazebo + RViz2 run and add it
-    // here as a VideoMedia entry in place of the diagram.
-    stack: ["ROS 2 Humble", "Gazebo", "RTAB-Map", "YOLOv8", "OpenCV", "RViz2", "Python"],
-    repo: "https://github.com/neerajprao/atrd_ws",
-    media: [
-      {
-        kind: "diagram",
-        label: "Drone simulation pipeline",
-        steps: [
-          { title: "Gazebo world", detail: "Quadrotor with RGB, depth and IMU sensors" },
-          { title: "RTAB-Map", detail: "RGB-D odometry and 3D map" },
-          { title: "YOLOv8 node", detail: "Soldier, gun and jeep detection" },
-          { title: "Fusion node", detail: "Depth → 3D markers in RViz2" },
-        ],
-        caption: "Pipeline as wired in the launch files and ROS 2 nodes. Demo video coming.",
-      },
-    ],
-  },
-  {
-    id: "churn-prediction",
-    title: "Churn Prediction Benchmark",
-    badge: "ML",
-    problem:
-      "Predict which bank customers will leave, and test whether tabular deep learning beats gradient boosting on this data.",
-    // notebooks/bank-churn/bank-churn.ipynb: 165,034 rows, train_test_split(0.2),
-    // fit + predict timed with time.time(). Results in results/BankChurn_Eval_Results.xlsx.
-    built:
-      "Trained and compared 8 models (Random Forest, XGBoost, LightGBM, CatBoost, TabNet, TabTransformer, SAINT, NODE) on 165,034 customer records with an 80/20 split, plus a Flask demo app that compares the models' predictions for one customer.",
-    // xlsx: LightGBM acc 0.868422, time 0.514 s; SAINT acc 0.861151, time 1090.98 s.
-    result: {
-      headline: "LightGBM: 86.8% accuracy in 0.5 s. SAINT: 86.1% in 1,091 s.",
-      note: "Execution time in seconds (training + test prediction), from the results sheet.",
-    },
-    stack: ["Python", "scikit-learn", "LightGBM", "XGBoost", "CatBoost", "PyTorch", "TabNet", "Flask"],
-    repo: "https://github.com/neerajprao/Churn_Prediction",
+    stack: ["FastAPI", "WebSocket", "OpenCV", "Apple Vision OCR", "Gemini", "Qwen 2.5 3B (Ollama)"],
+    repo: "https://github.com/neerajprao/Helping_Eyes",
     media: [
       {
         kind: "image",
-        src: "/projects/churn-consensus.webp",
-        alt: "ChurnPredict web app showing a prediction card for each of eight models and a consensus of STAY at 75 percent, 6 of 8 models.",
-        width: 1600,
-        height: 791,
-        caption: "Demo app: per-model predictions and a majority vote.",
+        src: "/projects/he-book-mode.webp",
+        alt: "Helping Eyes book mode on an open two-page spread: a red border around the book, a yellow line on the spine, numbered text blocks 1 to 18 in reading order, and the line being read highlighted.",
+        width: 1280,
+        height: 1000,
+        caption: "Book mode: book outline, spine and reading order across both pages.",
+      },
+      {
+        kind: "image",
+        src: "/projects/he-food-label.webp",
+        alt: "Helping Eyes with a chilli powder packet: asked 'When does it expire?', it answers that the expiry date is 08 June 2024, printed away from its label, and that it has expired.",
+        width: 1280,
+        height: 1000,
+        caption: "“When does it expire?” The date check in code finds a date printed away from its label.",
       },
     ],
   },
   {
-    id: "iot-inventory",
-    title: "IoT Inventory Monitor",
-    badge: "IoT",
+    id: "soulsync",
+    title: "SoulSync: Voice AI Companion",
+    notice: "Student demo. Not a therapist or a medical device.",
     problem:
-      "Know when stock runs low or a storeroom gets too hot or humid, without checking shelves by hand.",
-    // esp32_example/esp32_example.ino: HX711 load cell, DHT11, MQ2, HTTP POST to Flask.
-    // app.py: /api/iot/weight, /api/iot/sensor_data, Twilio SMS for low stock,
-    // temperature > 35 °C and humidity > 80 % (gas SMS is commented out).
-    // database_setup.py: SQLite. templates/trends.html: Chart.js.
-    // ml/train.ipynb: scikit-learn RandomForestRegressor for a price multiplier,
-    // clipped to 0.85-1.15. (No CatBoost in the code, only in ml/requirements.txt.)
+      "A text chatbot can't hear how something was said, and it forgets what you told it last time.",
+    // soulsync/stt.py (Whisper), emotion.py (fine-tuned Wav2Vec2, ONNX INT8 in the cloud
+    // build), memory.py (ChromaDB), chat.py (LLM stream; safety.is_crisis() skips the LLM
+    // and returns safety.CRISIS_MESSAGE with the Tele-MANAS helpline).
     built:
-      "An ESP32 reads a load cell, a DHT11 and an MQ2 gas sensor and posts the readings to a Flask API. Flask stores slots and history in SQLite, draws trends with Chart.js, and sends Twilio SMS alerts. A random-forest model suggests a price change for each product, capped at ±15%.",
-    result: {
-      headline:
-        "Sends an SMS when stock falls below a slot's threshold, or temperature passes 35 °C or humidity 80%.",
-    },
-    stack: ["ESP32", "Arduino (C++)", "Flask", "SQLite", "Twilio", "Chart.js", "scikit-learn"],
-    repo: "https://github.com/neerajprao/Smart-inventory-management-with-dynamic-pricing",
-    // TODO(neeraj): the repo has no screenshot or photo (report.pdf has none either).
-    // Add a dashboard screenshot or a photo of the ESP32 setup to replace the diagram.
+      "A voice companion that transcribes speech with Whisper, estimates emotion from tone of voice with a fine-tuned Wav2Vec2 model, recalls relevant moments from earlier conversations, and streams a short reply. Crisis language skips the LLM and shows a fixed helpline message.",
+    results: [
+      {
+        // eval/results/emotion_test.json: macro_f1 0.7107, 14 test speakers, classes
+        // happy/sad/angry/neutral/anxious; speaker-independent split (splits.json).
+        headline: "71.1% macro-F1 across 5 emotions on 14 speakers the model never trained on.",
+        note: "Acted speech from CREMA-D, RAVDESS and SAVEE.",
+      },
+      {
+        // eval/results/onnx_benchmark.json via RESULTS.md: PyTorch FP32 378.3 MB, 71.1%
+        // macro-F1; ONNX INT8 122.1 MB, 71.4%. (The 89.5% ensemble figure is not used:
+        // RESULTS.md says it is optimistic.)
+        headline: "INT8 export cut the model from 378 MB to 122 MB with no macro-F1 loss.",
+      },
+    ],
+    stack: ["PyTorch", "Wav2Vec2", "ONNX", "FastAPI", "ChromaDB", "Whisper"],
+    repo: "https://github.com/neerajprao/Ai_therapist",
+    // Tested 23 Dec 2026: /health ok; a spoken clip was transcribed and answered.
+    links: [
+      {
+        label: "Live demo",
+        href: "https://soulsync-wovw.onrender.com",
+        note: "May take a minute to wake up.",
+      },
+    ],
+    media: [
+      {
+        kind: "video",
+        src: "/projects/soulsync-demo.mp4",
+        poster: "/projects/soulsync-poster.webp",
+        width: 600,
+        height: 552,
+        caption:
+          "Two spoken turns: the transcript and detected tone, then a reply that recalls an earlier conversation. No audio.",
+      },
+    ],
+  },
+  {
+    id: "qwen-tool-calling",
+    title: "Qwen2.5-1.5B fine-tuned for tool calling",
+    problem:
+      "Small models that fit on a laptop often pick the wrong tool, fill in the wrong arguments, or call a tool when none fits.",
+    // README + function_calling_finetune.ipynb: mlx-lm LoRA (bf16) and QLoRA (4-bit),
+    // MacBook Pro M3 Pro 18 GB; 12,000 training examples from xlam-function-calling-60k
+    // (8% "no tool fits"); test sets of 400 seen / 400 unseen / 200 irrelevance.
+    built:
+      "Fine-tuned Qwen2.5-1.5B-Instruct with LoRA and QLoRA using Apple MLX on a laptop with 18 GB of memory, on 12,000 function-calling examples. Tested on held-out requests with familiar tools, tools never seen in training, and requests no tool can answer, with 95% confidence intervals.",
+    results: [
+      {
+        // outputs/results/final_summary.json: Base 4-bit zero-shot unseen EM 67.2%,
+        // irrelevance 72.0%; Run A (QLoRA) unseen EM 77.5%, irrelevance 100.0%.
+        headline:
+          "QLoRA vs the untouched 4-bit model: exact match on unseen tools 67.2% → 77.5%; correctly refusing when no tool fits 72% → 100%.",
+      },
+      {
+        // Overlapping 95% CIs for Run A vs Run B (the notebook's QLoRA vs LoRA cell says
+        // "statistically tied"); peak memory 5.61 vs
+        // 7.75 GB (final_summary.json runs A/B) = 27.7% less.
+        headline: "LoRA and QLoRA were statistically tied, and QLoRA used 28% less memory.",
+      },
+    ],
+    stack: ["Apple MLX", "LoRA", "QLoRA", "Hugging Face Datasets", "Python", "Jupyter"],
+    repo: "https://github.com/neerajprao/Fine-tuning-Qwen1.5B",
+    links: [
+      {
+        label: "Model on Hugging Face",
+        href: "https://huggingface.co/Neerajprao/qwen2.5-1.5b-function-calling-lora",
+      },
+    ],
+    media: [
+      {
+        kind: "chart",
+        title: "Untouched 4-bit model vs fine-tuned",
+        // outputs/results/metrics_summary.csv: "Base 4-bit, zero-shot", "Run B: LoRA
+        // bf16, 12k" and "Run A: QLoRA 4-bit, 12k"; exact_match on the unseen set and
+        // irrelevance_acc on the irrelevance set, with their _lo/_hi bootstrap bounds.
+        panels: [
+          {
+            title: "Exact match, unseen tools",
+            n: 400,
+            rows: [
+              { label: "Untouched 4-bit", series: "base", value: 67.25, lo: 62.5, hi: 72.25, display: "67.2%" },
+              { label: "LoRA (bf16)", series: "lora", value: 76.5, lo: 72.25, hi: 80.75, display: "76.5%" },
+              { label: "QLoRA (4-bit)", series: "qlora", value: 77.5, lo: 73.75, hi: 81.75, display: "77.5%" },
+            ],
+          },
+          {
+            title: "Correctly refusing when no tool fits",
+            n: 200,
+            rows: [
+              { label: "Untouched 4-bit", series: "base", value: 72, lo: 65, hi: 78, display: "72%" },
+              { label: "LoRA (bf16)", series: "lora", value: 99, lo: 97.5, hi: 100, display: "99%" },
+              { label: "QLoRA (4-bit)", series: "qlora", value: 100, lo: 100, hi: 100, display: "100%" },
+            ],
+          },
+        ],
+        caption:
+          "Thin lines show 95% confidence intervals. Data: outputs/results/metrics_summary.csv.",
+      },
+    ],
+  },
+  {
+    id: "legallens",
+    title: "LegalLens",
+    badge: "In progress",
+    notice: "Not legal advice.",
+    problem:
+      "Before seeing a lawyer, it is hard to sort the facts, evidence and relevant law of an Indian criminal-law matter on your own.",
+    // backend/app/agents/: 10 agents (fact_extraction, dynamic_interview,
+    // legal_classification, law_retrieval, claim_synthesis, evidence_gap_analysis,
+    // legal_strategy, devils_advocate, question_preparation, document_generation) run by
+    // orchestrator.py. data/raw/criminal-law: 13 PDFs, 2,761 section chunks in ChromaDB.
+    // config.py: Ollama, qwen2.5:7b-instruct.
+    built:
+      "Ten agents, run by one hand-coded orchestrator, interview the user, tag each statement as fact, assumption, opinion or allegation, link evidence to claims and draft documents. Law retrieval searches 13 Indian statute PDFs (2,761 sections) in ChromaDB. It runs on a local model through Ollama.",
+    resultsLabel: "Highlight",
+    results: [
+      {
+        // orchestrator.py _bind_citations(): citations not among the retrieved chunk_ids
+        // are stripped and reported as dropped.
+        headline:
+          "The orchestrator removes any citation an agent lists that wasn't actually retrieved for the case.",
+      },
+    ],
+    stack: ["FastAPI", "React", "TypeScript", "ChromaDB", "SQLite", "Ollama"],
+    repo: "https://github.com/neerajprao/LegalLens",
     media: [
       {
         kind: "diagram",
-        label: "IoT inventory data flow",
+        label: "How a case moves through LegalLens",
         steps: [
-          { title: "ESP32", detail: "HX711 load cell, DHT11, MQ2" },
-          { title: "Flask API", detail: "Weight and sensor endpoints" },
-          { title: "SQLite", detail: "Slots, users, stock history" },
-          { title: "Alerts + dashboard", detail: "Twilio SMS, Chart.js trends" },
+          { title: "Interview", detail: "Agents extract facts and ask the next most useful question." },
+          { title: "Classify", detail: "Possible offences are proposed, without citations." },
+          { title: "Retrieve", detail: "ChromaDB search over 2,761 statute sections. No LLM call." },
+          { title: "Analyse", detail: "Evidence gaps, strategy, counter-arguments, questions, documents." },
+          { title: "Check citations", detail: "Anything not actually retrieved is removed." },
         ],
-        caption: "Data flow as implemented in the firmware and app.py.",
+        caption: "Drawn from backend/app/orchestrator.py.",
       },
     ],
+  },
+];
+
+// Older projects, one line each. Claims checked in Part 1 against each repo's code.
+export const earlierProjects: { title: string; summary: string; repo: string }[] = [
+  {
+    title: "Fire Suppression System",
+    // code/fire_tracking.py, code/fireuno.ino. Demo videos use fire images on a phone.
+    summary:
+      "YOLOv5 spots fire in a webcam feed and an Arduino aims a servo-driven water nozzle at it, switching the pump on near the centre.",
+    repo: "https://github.com/neerajprao/Fire-Suppression-System",
+  },
+  {
+    title: "Drone Simulation",
+    // atrd_ws: rgbd_odometry + rtabmap, YOLOv8 node, scripted waypoint patrol via
+    // /gazebo/set_entity_state (no flight controller).
+    summary:
+      "ROS 2 and Gazebo simulation with RTAB-Map SLAM from an RGB-D camera and YOLOv8 detection on a drone moved along a scripted patrol.",
+    repo: "https://github.com/neerajprao/atrd_ws",
+  },
+  {
+    title: "Churn Prediction",
+    // results/BankChurn_Eval_Results.xlsx: LightGBM 0.868422 in 0.514 s, best accuracy
+    // and lowest execution time of the 8 models.
+    summary:
+      "Compared 8 models on 165,034 bank customers; LightGBM was the most accurate (86.8%) and the fastest (0.5 s execution time).",
+    repo: "https://github.com/neerajprao/Churn_Prediction",
+  },
+  {
+    title: "IoT Inventory Monitor",
+    // ESP32 (HX711, DHT11, MQ2) -> Flask + SQLite; Twilio SMS for low stock, >35 °C,
+    // >80% humidity (gas SMS is commented out).
+    summary:
+      "ESP32 with load-cell, temperature and humidity sensors feeding a Flask dashboard that texts an alert when stock runs low or storage gets too hot or humid.",
+    repo: "https://github.com/neerajprao/Smart-inventory-management-with-dynamic-pricing",
   },
 ];

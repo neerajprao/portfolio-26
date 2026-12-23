@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Media } from "@/data/projects";
+import ResultsChart from "./ResultsChart";
 
 export default function ProjectMedia({ media, large = false }: { media: Media; large?: boolean }) {
   if (media.kind === "video") {
@@ -26,6 +27,10 @@ export default function ProjectMedia({ media, large = false }: { media: Media; l
         <figcaption className="mt-2 text-sm text-zinc-400">{media.caption}</figcaption>
       </figure>
     );
+  }
+
+  if (media.kind === "chart") {
+    return <ResultsChart media={media} />;
   }
 
   if (media.kind === "image") {

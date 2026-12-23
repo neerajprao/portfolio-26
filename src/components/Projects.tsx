@@ -1,11 +1,27 @@
 import { ArrowUpRight, Github } from "lucide-react";
-import { projects, type Project } from "@/data/projects";
+import { earlierProjects, projects, type Media, type Project } from "@/data/projects";
 import { site } from "@/data/site";
 import ProjectMedia from "./ProjectMedia";
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
     <h4 className="mb-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400">{children}</h4>
+  );
+}
+
+const mediaKey = (m: Media) => ("src" in m ? m.src : m.kind === "diagram" ? m.label : m.title);
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex w-fit items-center gap-2 text-sm font-medium text-white underline-offset-4 hover:underline"
+    >
+      {children}
+      <ArrowUpRight className="h-4 w-4" aria-hidden />
+    </a>
   );
 }
 
@@ -21,13 +37,17 @@ function ProjectText({ p, columns = false }: { p: Project; columns?: boolean }) 
         <p className="text-zinc-300">{p.built}</p>
       </div>
       <div className="grid content-start gap-5">
-        {p.result && (
-          <div className="rounded-lg border border-orange-400/30 bg-orange-400/[0.06] p-4">
-            <Label>Result</Label>
-            <p className="font-medium text-white">{p.result.headline}</p>
-            {p.result.note && <p className="mt-1 text-sm text-zinc-400">{p.result.note}</p>}
-          </div>
-        )}
+        <div className="rounded-lg border border-orange-400/30 bg-orange-400/[0.06] p-4">
+          <Label>{p.resultsLabel ?? (p.results.length > 1 ? "Results" : "Result")}</Label>
+          <ul className="grid gap-3">
+            {p.results.map((r) => (
+              <li key={r.headline}>
+                <p className="font-medium text-white">{r.headline}</p>
+                {r.note && <p className="mt-1 text-sm text-zinc-400">{r.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div>
           <Label>Stack</Label>
           <ul className="flex flex-wrap gap-2">
@@ -41,16 +61,23 @@ function ProjectText({ p, columns = false }: { p: Project; columns?: boolean }) 
             ))}
           </ul>
         </div>
-        <a
-          href={p.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-2 text-sm font-medium text-white underline-offset-4 hover:underline"
-        >
-          <Github className="h-4 w-4" aria-hidden />
-          Code on GitHub<span className="sr-only">: {p.title} (opens in a new tab)</span>
-          <ArrowUpRight className="h-4 w-4" aria-hidden />
-        </a>
+        <ul className="grid gap-2">
+          <li>
+            <ExternalLink href={p.repo}>
+              <Github className="h-4 w-4" aria-hidden />
+              Code on GitHub<span className="sr-only">: {p.title} (opens in a new tab)</span>
+            </ExternalLink>
+          </li>
+          {p.links?.map((l) => (
+            <li key={l.href}>
+              <ExternalLink href={l.href}>
+                {l.label}
+                <span className="sr-only">: {p.title} (opens in a new tab)</span>
+              </ExternalLink>
+              {l.note && <p className="text-xs text-zinc-400">{l.note}</p>}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
@@ -58,14 +85,26 @@ function ProjectText({ p, columns = false }: { p: Project; columns?: boolean }) 
 
 function Title({ p, large = false }: { p: Project; large?: boolean }) {
   return (
-    <div className="mb-5 flex flex-wrap items-center gap-3">
-      <h3 className={`${large ? "text-3xl md:text-4xl" : "text-2xl"} font-semibold tracking-tight text-white`}>
-        {p.title}
-      </h3>
-      {p.badge && (
-        <span className="rounded-full border border-white/20 px-2.5 py-0.5 font-mono text-xs uppercase tracking-wider text-zinc-300">
-          {p.badge}
-        </span>
+    <div className="mb-5">
+      <div className="flex flex-wrap items-center gap-3">
+        <h3
+          id={`${p.id}-title`}
+          className={`${large ? "text-3xl md:text-4xl" : "text-2xl"} font-semibold tracking-tight text-white`}
+        >
+          {p.title}
+        </h3>
+        {p.badge && (
+          <span className="rounded-full border border-white/20 px-2.5 py-0.5 font-mono text-xs uppercase tracking-wider text-zinc-300">
+            {p.badge}
+          </span>
+        )}
+      </div>
+      {(p.team || p.notice) && (
+        <p className="mt-2 text-sm text-zinc-400">
+          {p.team}
+          {p.team && p.notice && " · "}
+          {p.notice && <span className="text-amber-200">{p.notice}</span>}
+        </p>
       )}
     </div>
   );
@@ -81,7 +120,7 @@ export default function Projects() {
           Projects
         </h2>
         <p className="mt-3 max-w-2xl text-zinc-400">
-          Computer vision, robotics and ML work. Each card links to the code.
+          LLM, speech and vision work. Each card shows what I measured and links to the code.
         </p>
 
         {/* Featured project */}
@@ -90,18 +129,16 @@ export default function Projects() {
           aria-labelledby={`${featured.id}-title`}
           className="mt-12 rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-8"
         >
-          <div id={`${featured.id}-title`}>
-            <Title p={featured} large />
-          </div>
+          <Title p={featured} large />
           <div className="mb-8 grid gap-6 md:grid-cols-2">
             {featured.media.map((m) => (
-              <ProjectMedia key={m.kind === "diagram" ? m.label : m.src} media={m} large />
+              <ProjectMedia key={mediaKey(m)} media={m} large />
             ))}
           </div>
           <ProjectText p={featured} columns />
         </article>
 
-        {/* Other projects */}
+        {/* Other main projects */}
         <div className="mt-8 grid gap-8">
           {rest.map((p) => (
             <article
@@ -110,19 +147,41 @@ export default function Projects() {
               aria-labelledby={`${p.id}-title`}
               className="grid gap-6 rounded-2xl border border-white/10 bg-white/[0.02] p-5 lg:grid-cols-12 lg:gap-8 md:p-8"
             >
-              <div className="lg:col-span-5">
+              <div className="grid content-start gap-6 lg:col-span-5">
                 {p.media.map((m) => (
-                  <ProjectMedia key={m.kind === "diagram" ? m.label : m.src} media={m} />
+                  <ProjectMedia key={mediaKey(m)} media={m} />
                 ))}
               </div>
               <div className="lg:col-span-7">
-                <div id={`${p.id}-title`}>
-                  <Title p={p} />
-                </div>
+                <Title p={p} />
                 <ProjectText p={p} />
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Earlier projects: one line each, no media. */}
+        <div className="mt-16">
+          <h3 className="text-2xl font-semibold tracking-tight text-white">Earlier projects</h3>
+          <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+            {earlierProjects.map((p) => (
+              <li key={p.repo} className="grid gap-1 py-4 md:grid-cols-12 md:gap-6">
+                <p className="font-medium text-white md:col-span-3">{p.title}</p>
+                <p className="text-zinc-300 md:col-span-7">{p.summary}</p>
+                <div className="md:col-span-2 md:text-right">
+                  <a
+                    href={p.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm text-zinc-200 underline-offset-4 hover:text-white hover:underline"
+                  >
+                    <Github className="h-4 w-4" aria-hidden />
+                    GitHub<span className="sr-only">: {p.title} (opens in a new tab)</span>
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <a
