@@ -13,12 +13,12 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          // Signature gradient (blue, purple, pink at 135deg) with a black N.
-          backgroundImage: "linear-gradient(135deg, hsl(190, 100%, 75%), hsl(280, 100%, 75%), hsl(330, 100%, 75%))",
-          color: "#000",
-          fontSize: 22,
+          background: "#000",
+          color: "#fff",
+          fontSize: 20,
           fontWeight: 700,
-          borderRadius: 7,
+          borderRadius: 6,
+          border: "2px solid #f97316",
         }}
       >
         N

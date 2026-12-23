@@ -2,7 +2,6 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { earlierProjects, projects, type Media, type Project } from "@/data/projects";
 import { site } from "@/data/site";
 import ProjectMedia from "./ProjectMedia";
-import SectionHeading from "./SectionHeading";
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
@@ -10,24 +9,7 @@ function Label({ children }: { children: React.ReactNode }) {
   );
 }
 
-const mediaKey = (m: Media) => ("src" in m ? m.src : m.title);
-
-// Result text marks its key numbers with **double asterisks**; those get the gradient.
-function Highlighted({ text }: { text: string }) {
-  return (
-    <>
-      {text.split("**").map((part, i) =>
-        i % 2 ? (
-          <span key={i} className="text-grad font-semibold">
-            {part}
-          </span>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
-}
+const mediaKey = (m: Media) => ("src" in m ? m.src : m.kind === "diagram" ? m.label : m.title);
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -55,14 +37,12 @@ function ProjectText({ p, columns = false }: { p: Project; columns?: boolean }) 
         <p className="text-zinc-300">{p.built}</p>
       </div>
       <div className="grid content-start gap-5">
-        <div className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
+        <div className="rounded-lg border border-orange-400/30 bg-orange-400/[0.06] p-4">
           <Label>{p.resultsLabel ?? (p.results.length > 1 ? "Results" : "Result")}</Label>
           <ul className="grid gap-3">
             {p.results.map((r) => (
               <li key={r.headline}>
-                <p className="font-medium text-white">
-                  <Highlighted text={r.headline} />
-                </p>
+                <p className="font-medium text-white">{r.headline}</p>
                 {r.note && <p className="mt-1 text-sm text-zinc-400">{r.note}</p>}
               </li>
             ))}
@@ -72,7 +52,10 @@ function ProjectText({ p, columns = false }: { p: Project; columns?: boolean }) 
           <Label>Stack</Label>
           <ul className="flex flex-wrap gap-2">
             {p.stack.map((s) => (
-              <li key={s} className="pill px-3 py-1 text-xs font-medium">
+              <li
+                key={s}
+                className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs text-zinc-200"
+              >
                 {s}
               </li>
             ))}
@@ -133,7 +116,9 @@ export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="border-b border-white/10 px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading id="projects-heading" first="Selected" rest="projects" />
+        <h2 id="projects-heading" className="text-4xl font-bold tracking-tight md:text-5xl">
+          Projects
+        </h2>
         <p className="mt-3 max-w-2xl text-zinc-400">
           LLM, speech and vision work. Each card shows what I measured and links to the code.
         </p>
@@ -142,7 +127,7 @@ export default function Projects() {
         <article
           id={featured.id}
           aria-labelledby={`${featured.id}-title`}
-          className="card-grad mt-12 rounded-2xl p-5 md:p-8"
+          className="mt-12 rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-8"
         >
           <Title p={featured} large />
           <div className="mb-8 grid gap-6 md:grid-cols-2">
@@ -160,7 +145,7 @@ export default function Projects() {
               key={p.id}
               id={p.id}
               aria-labelledby={`${p.id}-title`}
-              className="card-grad grid gap-6 rounded-2xl p-5 lg:grid-cols-12 lg:gap-8 md:p-8"
+              className="grid gap-6 rounded-2xl border border-white/10 bg-white/[0.02] p-5 lg:grid-cols-12 lg:gap-8 md:p-8"
             >
               <div className="grid content-start gap-6 lg:col-span-5">
                 {p.media.map((m) => (

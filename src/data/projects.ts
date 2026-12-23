@@ -19,6 +19,13 @@ export type ImageMedia = {
   caption: string;
 };
 
+export type DiagramMedia = {
+  kind: "diagram";
+  label: string;
+  steps: { title: string; detail: string }[];
+  caption: string;
+};
+
 export type ChartRow = {
   label: string;
   series: "base" | "lora" | "qlora";
@@ -35,7 +42,7 @@ export type ChartMedia = {
   caption: string;
 };
 
-export type Media = VideoMedia | ImageMedia | ChartMedia;
+export type Media = VideoMedia | ImageMedia | DiagramMedia | ChartMedia;
 
 export type Project = {
   id: string;
@@ -74,7 +81,7 @@ export const projects: Project[] = [
       {
         // eval/results/photo_eval_summary.json: app_capture key_line_accuracy 0.9051,
         // tesseract 0.5923, 164 photos.
-        headline: "**90.5%** of key text lines read correctly on 164 real photos (Tesseract: 59.2%).",
+        headline: "90.5% of key text lines read correctly on 164 real photos (Tesseract: 59.2%).",
         // The same file says the reference is "Claude's reading of each photo";
         // markdown/eval/eval_results.md calls it "not a typed ground truth".
         note: "Scored against an AI model's reading of each photo, not a hand-checked transcript.",
@@ -83,7 +90,7 @@ export const projects: Project[] = [
         // eval/results/expiry.json: app_qwen3b 22/22; llm_only_qwen3b 5/22 (the app's
         // prompt kept). With a neutral prompt Qwen alone scored 1/22 (llm_fair_qwen3b).
         headline:
-          "Expiry checks: **22/22** after moving the date logic into code, vs 5/22 for Qwen 2.5 3B alone.",
+          "Expiry checks: 22/22 after moving the date logic into code, vs 5/22 for Qwen 2.5 3B alone.",
         note: "22 label texts written in the date formats found on real packs.",
       },
     ],
@@ -123,14 +130,14 @@ export const projects: Project[] = [
       {
         // eval/results/emotion_test.json: macro_f1 0.7107, 14 test speakers, classes
         // happy/sad/angry/neutral/anxious; speaker-independent split (splits.json).
-        headline: "**71.1% macro-F1** across 5 emotions on 14 speakers the model never trained on.",
+        headline: "71.1% macro-F1 across 5 emotions on 14 speakers the model never trained on.",
         note: "Acted speech from CREMA-D, RAVDESS and SAVEE.",
       },
       {
         // eval/results/onnx_benchmark.json via RESULTS.md: PyTorch FP32 378.3 MB, 71.1%
         // macro-F1; ONNX INT8 122.1 MB, 71.4%. (The 89.5% ensemble figure is not used:
         // RESULTS.md says it is optimistic.)
-        headline: "INT8 export cut the model from 378 MB to **122 MB** with no macro-F1 loss.",
+        headline: "INT8 export cut the model from 378 MB to 122 MB with no macro-F1 loss.",
       },
     ],
     stack: ["PyTorch", "Wav2Vec2", "ONNX", "FastAPI", "ChromaDB", "Whisper"],
@@ -170,13 +177,13 @@ export const projects: Project[] = [
         // outputs/results/final_summary.json: Base 4-bit zero-shot unseen EM 67.2%,
         // irrelevance 72.0%; Run A (QLoRA) unseen EM 77.5%, irrelevance 100.0%.
         headline:
-          "QLoRA vs the untouched 4-bit model: exact match on unseen tools 67.2% → **77.5%**; correctly refusing when no tool fits 72% → **100%**.",
+          "QLoRA vs the untouched 4-bit model: exact match on unseen tools 67.2% → 77.5%; correctly refusing when no tool fits 72% → 100%.",
       },
       {
         // Overlapping 95% CIs for Run A vs Run B (the notebook's QLoRA vs LoRA cell says
         // "statistically tied"); peak memory 5.61 vs
         // 7.75 GB (final_summary.json runs A/B) = 27.7% less.
-        headline: "LoRA and QLoRA were statistically tied, and QLoRA used **28% less memory**.",
+        headline: "LoRA and QLoRA were statistically tied, and QLoRA used 28% less memory.",
       },
     ],
     stack: ["Apple MLX", "LoRA", "QLoRA", "Hugging Face Datasets", "Python", "Jupyter"],

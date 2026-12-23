@@ -1,15 +1,14 @@
 import { FileText, Github, Linkedin, Mail } from "lucide-react";
 import { site } from "@/data/site";
-import { buttonBase, buttonPrimary } from "./Hero";
-import SectionHeading from "./SectionHeading";
-
-const buttonGrad = `${buttonBase} border-grad hover:brightness-125`;
+import { buttonPrimary, buttonSecondary } from "./Hero";
 
 export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading id="contact-heading" first="Get" rest="in touch" />
+        <h2 id="contact-heading" className="text-4xl font-bold tracking-tight md:text-5xl">
+          Contact
+        </h2>
         <p className="mt-4 max-w-xl text-lg text-zinc-300">
           I&apos;m looking for AI/ML internships. Email me or find me on LinkedIn.
         </p>
@@ -18,19 +17,16 @@ export default function Contact() {
           <a href={`mailto:${site.email}`} className={buttonPrimary}>
             <Mail className="h-4 w-4" aria-hidden /> {site.email}
           </a>
-          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={buttonGrad}>
-            <Linkedin className="h-4 w-4 text-[hsl(var(--h1)_100%_78%)]" aria-hidden />
-            <span className="text-grad">LinkedIn</span>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
+            <Linkedin className="h-4 w-4" aria-hidden /> LinkedIn
             <span className="sr-only">(opens in a new tab)</span>
           </a>
-          <a href={site.github} target="_blank" rel="noopener noreferrer" className={buttonGrad}>
-            <Github className="h-4 w-4 text-[hsl(var(--h1)_100%_78%)]" aria-hidden />
-            <span className="text-grad">GitHub</span>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
+            <Github className="h-4 w-4" aria-hidden /> GitHub
             <span className="sr-only">(opens in a new tab)</span>
           </a>
-          <a href={site.resume} target="_blank" rel="noopener noreferrer" className={buttonGrad}>
-            <FileText className="h-4 w-4 text-[hsl(var(--h1)_100%_78%)]" aria-hidden />
-            <span className="text-grad">Resume</span>
+          <a href={site.resume} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
+            <FileText className="h-4 w-4" aria-hidden /> Resume
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>

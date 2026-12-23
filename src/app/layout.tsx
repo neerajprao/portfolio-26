@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import MotionProvider from "@/components/MotionProvider";
 import { site } from "@/data/site";
 import "./globals.css";
 
-// One family (Geist, a single variable file for the weights used: 400-700), Latin only.
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 // Open Graph / Twitter images come from opengraph-image.tsx and twitter-image.tsx;
@@ -45,8 +49,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} font-sans antialiased`}>
-        {children}
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

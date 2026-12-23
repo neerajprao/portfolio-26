@@ -1,5 +1,4 @@
 import SiteHeader from "@/components/SiteHeader";
-import ScrollEffects from "@/components/ScrollEffects";
 import Hero from "@/components/Hero";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
@@ -18,7 +17,6 @@ export default function Home() {
         Skip to content
       </a>
       <SiteHeader />
-      <ScrollEffects />
       <main id="main" className="min-h-screen bg-black text-white selection:bg-white selection:text-black">
         <Hero />
         <Experience />

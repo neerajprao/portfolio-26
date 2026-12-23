@@ -2,82 +2,7 @@
 
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  /* System monospace only: no second web font is downloaded. */
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-/* ------------------------------------------------------------------------
-   Signature gradient. The moving form, used by the utilities below, is
-   linear-gradient(135deg, hsl(var(--h1) 100% 75%), hsl(var(--h2) 100% 75%)). Defined once; everything else uses these.
-   --h1 / --h2 are the two moving hues. src/components/ScrollEffects.tsx sets
-   them on each section as it crosses the screen (h1 190 -> 280, h2 220 -> 330).
-   Without JS they stay at the midpoint below.
-   ------------------------------------------------------------------------ */
-:root {
-  --h1: 235;
-  --h2: 275;
-
-  /* Static gradients */
-  --grad-blue-purple: linear-gradient(90deg, hsl(190 100% 75%), hsl(280 100% 75%));
-  --grad-purple-pink: linear-gradient(90deg, hsl(280 100% 75%), hsl(330 100% 75%));
-  --grad-full: linear-gradient(135deg, hsl(190 100% 75%), hsl(280 100% 75%), hsl(330 100% 75%));
-  --grad-pill: linear-gradient(
-    135deg,
-    hsl(190 90% 60% / 0.15),
-    hsl(280 90% 60% / 0.15),
-    hsl(330 90% 60% / 0.15)
-  );
-}
-
-
-@utility text-grad {
-  background-image: linear-gradient(135deg, hsl(var(--h1) 100% 75%), hsl(var(--h2) 100% 75%));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-@utility bg-grad {
-  background-image: linear-gradient(135deg, hsl(var(--h1) 100% 75%), hsl(var(--h2) 100% 75%));
-}
-
-@utility bg-grad-full {
-  background-image: var(--grad-full);
-}
-
-/* Rounded gradient pill: 15% tint, hue-coloured border and text (AA on black). */
-@utility pill {
-  background-image: linear-gradient(135deg, hsl(var(--h1) 90% 60% / 0.15), hsl(var(--h2) 90% 60% / 0.15));
-  border: 1px solid hsl(var(--h1) 80% 60% / 0.5);
-  color: hsl(var(--h1) 100% 78%);
-  border-radius: 9999px;
-}
-
-/* Gradient border on a black fill (contact buttons). */
-@utility border-grad {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(#000, #000) padding-box,
-    linear-gradient(135deg, hsl(var(--h1) 100% 75%), hsl(var(--h2) 100% 75%)) border-box;
-}
-
-/* Card that gains a gradient border and a soft glow on hover or keyboard focus. */
-@utility card-grad {
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background-color: rgb(255 255 255 / 0.02);
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s;
-  &:hover,
-  &:focus-within {
-    border-color: transparent;
-    background:
-      linear-gradient(#070707, #070707) padding-box,
-      linear-gradient(135deg, hsl(var(--h1) 100% 75%), hsl(var(--h2) 100% 75%)) border-box;
-    box-shadow: 0 0 36px -12px hsl(var(--h1) 100% 65% / 0.45);
-  }
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html,
@@ -102,10 +27,6 @@ body {
   .fade-up {
     animation: fade-up 0.6s ease-out both;
   }
-
-  .menu-in {
-    animation: menu-in 0.15s ease-out both;
-  }
 }
 
 @keyframes fade-up {
@@ -119,85 +40,8 @@ body {
   }
 }
 
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
 :focus-visible {
-  outline: 2px solid hsl(var(--h1) 100% 75%);
+  outline: 2px solid #67e8f9;
   outline-offset: 3px;
   border-radius: 6px;
-}
-
-/* ------------------------------------------------------------------------
-   Skills marquee: transform-only CSS animation. Each track holds the same set
-   five times and moves by exactly one set, so the loop has no visible jump.
-   ------------------------------------------------------------------------ */
-.marquee-row {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marquee-track {
-    animation: marquee-left var(--dur, 30s) linear infinite;
-    will-change: transform;
-  }
-  .marquee-row[data-dir="right"] .marquee-track {
-    animation-name: marquee-right;
-  }
-  .marquee-row:hover .marquee-track,
-  [data-offscreen] .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes marquee-left {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-20%);
-  }
-}
-
-@keyframes marquee-right {
-  from {
-    transform: translateX(-20%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-/* Reduced motion: one static, wrapped set per row. */
-@media (prefers-reduced-motion: reduce) {
-  .marquee-row {
-    -webkit-mask-image: none;
-    mask-image: none;
-    /* Line the static rows up with the 72rem content column used by the headings. */
-    padding-inline: max(1.25rem, calc((100% - 72rem) / 2));
-  }
-  @media (min-width: 48rem) {
-    .marquee-row {
-      padding-inline: max(2rem, calc((100% - 72rem) / 2));
-    }
-  }
-  .marquee-track {
-    width: auto;
-    flex-wrap: wrap;
-    row-gap: 0.75rem;
-  }
-  .marquee-copy {
-    display: none;
-  }
 }
