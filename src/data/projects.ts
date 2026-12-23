@@ -236,10 +236,11 @@ export const projects: Project[] = [
     // backend/app/agents/: 10 agents (fact_extraction, dynamic_interview,
     // legal_classification, law_retrieval, claim_synthesis, evidence_gap_analysis,
     // legal_strategy, devils_advocate, question_preparation, document_generation) run by
-    // orchestrator.py. data/raw/criminal-law: 13 PDFs, 2,761 section chunks in ChromaDB.
+    // orchestrator.py. data/raw/criminal-law: 13 PDFs. README says 2,761 section chunks; a
+    // fresh ingest on 23 Dec 2026 produced 2,759, so the page says "over 2,700".
     // config.py: Ollama, qwen2.5:7b-instruct.
     built:
-      "Ten agents, run by one hand-coded orchestrator, interview the user, tag each statement as fact, assumption, opinion or allegation, link evidence to claims and draft documents. Law retrieval searches 13 Indian statute PDFs (2,761 sections) in ChromaDB. It runs on a local model through Ollama.",
+      "Ten agents, run by one hand-coded orchestrator, interview the user, tag each statement as fact, assumption, opinion or allegation, link evidence to claims and draft documents. Law retrieval searches 13 Indian statute PDFs (over 2,700 sections) in ChromaDB. It runs on a local model through Ollama.",
     resultsLabel: "Highlight",
     results: [
       {
@@ -252,17 +253,23 @@ export const projects: Project[] = [
     stack: ["FastAPI", "React", "TypeScript", "ChromaDB", "SQLite", "Ollama"],
     repo: "https://github.com/neerajprao/LegalLens",
     media: [
+      // Screenshots taken 23 Dec 2026 from a fresh clone run locally (qwen2.5:7b-instruct
+      // via Ollama) with a made-up case.
       {
-        kind: "diagram",
-        label: "How a case moves through LegalLens",
-        steps: [
-          { title: "Interview", detail: "Agents extract facts and ask the next most useful question." },
-          { title: "Classify", detail: "Possible offences are proposed, without citations." },
-          { title: "Retrieve", detail: "ChromaDB search over 2,761 statute sections. No LLM call." },
-          { title: "Analyse", detail: "Evidence gaps, strategy, counter-arguments, questions, documents." },
-          { title: "Check citations", detail: "Anything not actually retrieved is removed." },
-        ],
-        caption: "Drawn from backend/app/orchestrator.py.",
+        kind: "image",
+        src: "/projects/legallens-interview.webp",
+        alt: "LegalLens interview screen with a 'not legal advice' banner: the user describes a made-up phone snatching at a Bengaluru bus stop, the app notes 4 statements and 1 event, then asks whether the person had a weapon and explains why it is asking.",
+        width: 1064,
+        height: 744,
+        caption: "Interview with a made-up case: the next question comes with its reason.",
+      },
+      {
+        kind: "image",
+        src: "/projects/legallens-retrieval.webp",
+        alt: "LegalLens classification panel: candidate categories Theft (high) and Robbery (medium), followed by retrieved provisions BNS 2023 section 305 and IPC 1860 section 378, each with a link to its page in the source PDF.",
+        width: 1064,
+        height: 760,
+        caption: "Candidate offences, then statute sections retrieved from the source PDFs, each linked to its page.",
       },
     ],
   },
