@@ -19,10 +19,10 @@ const certs = [
 
 export default function Certifications() {
   return (
-    <section aria-labelledby="certs-heading" className="border-b border-white/10 px-5 py-14 md:px-8">
+    <section id="certifications" aria-labelledby="certs-heading" className="border-b border-white/10 px-5 py-14 md:px-8">
       <div className="mx-auto max-w-6xl">
-        <h2 id="certs-heading" className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-          Certifications
+        <h2 id="certs-heading" className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
+          Online <span className="text-grad">certifications</span>
         </h2>
         <ul className="mt-4 grid gap-3 md:grid-cols-2">
           {certs.map((c) => (

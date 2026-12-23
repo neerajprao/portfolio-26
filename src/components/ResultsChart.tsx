@@ -1,13 +1,13 @@
 import type { ChartMedia, ChartRow } from "@/data/projects";
 
-// Series colours were checked with the dataviz palette validator against the dark
-// surface (lightness band, chroma, CVD and contrast all pass). The untouched model is a
-// neutral reference, not a series hue. Every bar also carries a text label, so colour is
-// never the only cue.
+// Series fills use the static signature gradients (they don't shift on scroll, so a
+// series keeps its look): LoRA blue -> purple, QLoRA purple -> pink. The untouched model
+// is a neutral grey reference. Every bar also carries a text label and a value, so
+// colour is never the only cue.
 const tone: Record<ChartRow["series"], string> = {
   base: "#71717a",
-  lora: "#0ea5e9",
-  qlora: "#ea6a10",
+  lora: "var(--grad-blue-purple)",
+  qlora: "var(--grad-purple-pink)",
 };
 
 const ticks = [0, 50, 100];
@@ -23,15 +23,15 @@ function Row({ r }: { r: ChartRow }) {
       <span className="relative h-5" aria-hidden>
         <span
           className="absolute inset-y-[5px] left-0 rounded-r-[4px] transition-opacity group-hover:opacity-90"
-          style={{ width: `${r.value}%`, backgroundColor: tone[r.series] }}
+          style={{ width: `${r.value}%`, background: tone[r.series] }}
         />
         {r.hi > r.lo && (
           <span
-            className="absolute top-1/2 h-px bg-zinc-200"
+            className="absolute top-1/2 h-px bg-white shadow-[0_0_0_1px_rgb(0_0_0_/_0.7)]"
             style={{ left: `${r.lo}%`, width: `${r.hi - r.lo}%` }}
           >
-            <span className="absolute -top-[3px] left-0 h-[7px] w-px bg-zinc-200" />
-            <span className="absolute -top-[3px] right-0 h-[7px] w-px bg-zinc-200" />
+            <span className="absolute -top-[3px] left-0 h-[7px] w-px bg-white shadow-[0_0_0_1px_rgb(0_0_0_/_0.7)]" />
+            <span className="absolute -top-[3px] right-0 h-[7px] w-px bg-white shadow-[0_0_0_1px_rgb(0_0_0_/_0.7)]" />
           </span>
         )}
       </span>

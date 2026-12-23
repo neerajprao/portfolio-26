@@ -9,6 +9,10 @@ export const site = {
   title: "Neeraj P Rao | LLM, Speech & Vision Systems",
   headline:
     "Final-year CSE (AI/ML) student building LLM, speech and vision systems, and measuring how well they work.",
+  // The same sentence in three parts, so the hero can colour the key phrase.
+  headlineStart: "Final-year CSE (AI/ML) student building ",
+  headlineKey: "LLM, speech and vision systems",
+  headlineEnd: ", and measuring how well they work.",
   subline: "RV University, Bengaluru. Graduating 2027.",
   description:
     "Final-year CSE (AI/ML) student at RV University, Bengaluru, building LLM, speech and vision systems and measuring how well they work. Projects, results and code.",

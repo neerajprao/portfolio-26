@@ -4,7 +4,8 @@ import { site } from "@/data/site";
 
 export const buttonBase =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors";
-export const buttonPrimary = `${buttonBase} bg-white text-black hover:bg-zinc-200`;
+// Main action: the full signature gradient with black text (contrast above 8:1).
+export const buttonPrimary = `${buttonBase} bg-grad-full text-black hover:brightness-110`;
 export const buttonSecondary = `${buttonBase} border border-white/25 text-white hover:border-white/60 hover:bg-white/10`;
 
 export default function Hero() {
@@ -12,13 +13,9 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-white/10"
+      className="relative isolate overflow-hidden border-b border-white/10"
     >
-      {/* Dark backdrop with a faint warm glow. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(249,115,22,0.18),transparent_55%)]"
-      />
+
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:px-8 md:py-24 lg:py-28 lg:grid-cols-12 lg:gap-12">
         <div className="fade-up lg:col-span-7">
@@ -26,7 +23,9 @@ export default function Hero() {
             {site.name}
           </h1>
           <p className="mt-5 max-w-2xl text-2xl leading-snug text-zinc-200 sm:text-3xl">
-            {site.headline}
+            {site.headlineStart}
+            <span className="text-grad">{site.headlineKey}</span>
+            {site.headlineEnd}
           </p>
           <p className="mt-4 text-base text-zinc-400 sm:text-lg">{site.subline}</p>
 
@@ -48,14 +47,23 @@ export default function Hero() {
         {/* TODO(neeraj): hero portrait. The old scroll frames carried a "Veo" watermark, so
             they were removed. Send a real photo to use here; until then this slot shows a
             screenshot of Helping Eyes (Helping_Eyes/demo/medicine_strip.jpg). */}
-        <figure className="fade-up lg:col-span-5 [animation-delay:120ms]">
+        <figure className="fade-up relative lg:col-span-5 [animation-delay:120ms]">
+          {/* Soft gradient glow behind the image: radial gradients, no blur filter. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-10 -z-10"
+            style={{
+              background:
+                "radial-gradient(closest-side at 30% 40%, hsl(var(--h1) 100% 60% / 0.4), transparent), radial-gradient(closest-side at 75% 65%, hsl(var(--h2) 100% 60% / 0.35), transparent)",
+            }}
+          />
           <div className="overflow-hidden rounded-xl border border-white/10 bg-zinc-900">
             <Image
               src="/projects/he-medicine-strip.webp"
               alt="Helping Eyes in a browser: a photo of a Dapagliflozin 10 mg tablet strip on the left; on the right, the question 'What is the strength of these tablets?' and the answer 'The strength of these tablets is 10 milligrams.'"
               width={1280}
               height={1000}
-              sizes="(min-width: 1024px) 40vw, 100vw"
+              sizes="(min-width: 1152px) 440px, (min-width: 1024px) 38vw, 92vw"
               preload
               className="h-auto w-full"
             />
