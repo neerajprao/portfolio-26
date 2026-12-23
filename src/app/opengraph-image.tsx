@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Neeraj P Rao: computer vision and robotics projects";
+export const alt = "Neeraj P Rao: LLM, speech and vision systems";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,11 +27,11 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -2 }}>Neeraj P Rao</div>
           <div style={{ fontSize: 44, color: "#d4d4d8", marginTop: 12 }}>
-            Computer Vision &amp; Robotics
+            LLM, speech and vision systems
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#a1a1aa" }}>
-          B.Tech CSE, RV University, Bengaluru · YOLO · ROS 2 · Arduino
+          CSE (AI/ML), RV University, Bengaluru · Graduating 2027
         </div>
       </div>
     ),
