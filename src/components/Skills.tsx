@@ -1,45 +1,60 @@
-// Each skill is backed by code in one of the public repos (checked Dec 2026).
+// Each skill is backed by code in one of the public repos (checked Dec 2026):
+// Helping_Eyes, Ai_therapist (SoulSync), Fine-tuning-Qwen1.5B, LegalLens, plus the
+// earlier projects for the last group. Internship tools are not listed because that
+// code is not public.
 // Removed for lack of evidence in the repos: NLTK, Unreal Engine 5, AirSim.
-// Removed as filler: Logic, Tracking, Interactivity, Analytics, Frontend, Backend,
-// Automation, Deployment, Preprocessing, ML, Database, UI/UX, IoT.
+// Dropped to keep the list focused: Roboflow, TabNet, Twilio, HTML/CSS, Linux and the
+// generic filler from the old site (Logic, Tracking, Analytics, Frontend, Backend, ...).
 const groups = [
   {
-    name: "Languages",
-    items: ["Python", "C++ (Arduino)", "JavaScript", "SQL", "HTML/CSS"],
+    name: "LLMs and speech",
+    items: [
+      "Ollama",
+      "Qwen 2.5",
+      "Gemini API",
+      "LoRA / QLoRA",
+      "Apple MLX",
+      "Hugging Face Transformers",
+      "Wav2Vec2",
+      "Whisper",
+      "ChromaDB (RAG)",
+    ],
   },
   {
-    name: "ML / CV",
+    name: "ML and vision",
     items: [
       "PyTorch",
-      "YOLOv5",
-      "YOLOv8 (Ultralytics)",
+      "ONNX Runtime",
       "OpenCV",
+      "Apple Vision OCR",
       "scikit-learn",
-      "XGBoost",
       "LightGBM",
-      "CatBoost",
-      "TabNet",
-      "Hugging Face Transformers",
+      "XGBoost",
+      "YOLOv5 / YOLOv8",
       "pandas",
-      "Roboflow",
     ],
   },
   {
-    name: "Robotics / Hardware",
+    name: "Backend and tools",
     items: [
-      "ROS 2 Humble",
-      "Gazebo",
-      "RTAB-Map SLAM",
-      "RViz2",
-      "Arduino",
-      "ESP32",
-      "Servos and relays",
-      "HX711, DHT11, MQ2 sensors",
+      "FastAPI",
+      "WebSocket",
+      "React",
+      "SQLite",
+      "Docker",
+      "pytest",
+      "GitHub Actions",
+      "Git",
+      "Jupyter",
     ],
   },
   {
-    name: "Tools",
-    items: ["Git", "GitHub", "Linux", "Flask", "SQLite", "Twilio API", "Jupyter"],
+    name: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "SQL", "C++ (Arduino)"],
+  },
+  {
+    name: "Robotics and hardware",
+    items: ["ROS 2", "Gazebo", "RTAB-Map SLAM", "Arduino", "ESP32"],
   },
 ];
 
@@ -50,7 +65,7 @@ export default function Skills() {
         <h2 id="skills-heading" className="text-4xl font-bold tracking-tight md:text-5xl">
           Skills
         </h2>
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map((g) => (
             <div key={g.name}>
               <h3 className="mb-3 font-mono text-xs uppercase tracking-wider text-zinc-400">{g.name}</h3>

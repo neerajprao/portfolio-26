@@ -10,7 +10,7 @@ export default function Contact() {
           Contact
         </h2>
         <p className="mt-4 max-w-xl text-lg text-zinc-300">
-          I&apos;m looking for AI/ML and robotics internships. Email me or find me on LinkedIn.
+          I&apos;m looking for AI/ML internships. Email me or find me on LinkedIn.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">

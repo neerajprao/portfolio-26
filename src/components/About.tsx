@@ -1,7 +1,8 @@
-// Facts: RV University B.Tech CSE, graduating 2027 (from Neeraj). Project facts are
-// checked in src/data/projects.ts. 165,034 rows and LightGBM 86.8% / 0.5 s come from
-// Churn_Prediction's notebook and results/BankChurn_Eval_Results.xlsx; LightGBM is
-// above all four deep models there (TabTransformer 86.5, TabNet 86.3, SAINT 86.1, NODE 83.9).
+// Facts: final-year B.Tech CSE (AI/ML) at RV University, graduating 2027, and the two
+// 2026 internships (from Neeraj). Numbers are checked in src/data/projects.ts:
+// 71.1% macro-F1 on 14 unseen speakers (Ai_therapist eval/results/emotion_test.json),
+// 67.2% -> 77.5% unseen-tool exact match (Fine-tuning-Qwen1.5B final_summary.json),
+// 5/22 -> 22/22 expiry checks (Helping_Eyes eval/results/expiry.json).
 export default function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="border-b border-white/10 px-5 py-20 md:px-8 md:py-28">
@@ -11,12 +12,14 @@ export default function About() {
         </h2>
         <div className="space-y-6 text-lg leading-relaxed text-zinc-300 md:col-span-8">
           <p>
-            I&apos;m a B.Tech Computer Science student at RV University in Bengaluru, graduating in 2027.
-            I like projects where a model&apos;s output has to drive something: my fire tracker uses YOLOv5
-            to steer two servos and a water pump through an Arduino, and my drone project runs RTAB-Map
-            SLAM and YOLOv8 detection in a ROS 2 simulation. I also test whether the complex option is worth
-            it: on 165,034 bank customers, LightGBM was more accurate than four tabular deep learning models
-            and ran in 0.5 seconds. I&apos;m looking for internships in computer vision, robotics or applied ML.
+            I&apos;m a final-year B.Tech CSE (AI/ML) student at RV University in Bengaluru, graduating in
+            2027. I build systems around language, speech and vision models, and I test them on data they
+            haven&apos;t seen: my speech emotion model scores 71.1% macro-F1 on 14 speakers it never trained
+            on, and fine-tuning a 1.5B model raised its exact match on unseen tools from 67.2% to 77.5%. When a
+            model is unreliable at a task, I move that part into code: in Helping Eyes, a 3B model alone got 5
+            of 22 expiry checks right, and the app got 22 of 22 once the date logic ran in code. In 2026 I
+            interned at ISRO&apos;s U R Rao Satellite Centre and at CMTI, and I&apos;m now looking for AI/ML
+            internships.
           </p>
           <dl className="grid grid-cols-1 gap-6 border-t border-white/10 pt-6 text-base sm:grid-cols-2">
             <div>
@@ -25,7 +28,7 @@ export default function About() {
             </div>
             <div>
               <dt className="font-medium text-white">Focus</dt>
-              <dd className="text-zinc-400">Computer vision, robotics, applied ML</dd>
+              <dd className="text-zinc-400">LLMs, speech, computer vision, evaluation</dd>
             </div>
           </dl>
         </div>
